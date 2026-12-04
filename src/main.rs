@@ -13,7 +13,11 @@ fn main() {
     };
 
     match puzzle_num {
-        1 => solutions::puzzle1::solve(),
+        1 => {
+            let inputs = solutions::puzzle1::get_input();
+            solutions::puzzle1::solve_part_1(&inputs);
+            solutions::puzzle1::solve_part_2(&inputs);
+        }
 
         _ => {
             eprintln!("Unexpected <puzzle_number>: {puzzle_num}");
